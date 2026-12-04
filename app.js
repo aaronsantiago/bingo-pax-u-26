@@ -1,14 +1,14 @@
 const PLAYERS = [
   { id: "spencer",   name: "Spencer",   aisle: 1, color: "var(--pink)" },
   { id: "aaron",     name: "Aaron",     aisle: 2, color: "var(--cyan)" },
-  { id: "wilhelmine", name: "Wilhelmine", aliases: ["wilhemine"], aisle: 3, color: "var(--yellow)" },
-  { id: "solomon",   name: "Solomon",   aisle: 4, color: "var(--lime)" },
+  { id: "wilhelmine", name: "Wilhelmine", aliases: ["wilhemine"], aisle: 3, color: "var(--sun)" },
+  { id: "solomon",   name: "Solomon",   aisle: 4, color: "var(--teal)" },
   { id: "jody",      name: "Jody",      aisle: 5, color: "var(--orange)" },
 ];
 
 const SIZE = 5;
 const FREE = Math.floor((SIZE * SIZE) / 2);
-const TAG_COLORS = ["pink", "cyan", "yellow", "lime", "orange", "purple"];
+const TAG_COLORS = ["pink", "cyan", "sun", "teal", "orange", "purple"];
 
 // ---------- deterministic shuffle ----------
 function hashString(str) {
@@ -77,23 +77,23 @@ function winningLines(marks) {
 const app = document.getElementById("app");
 
 function renderPicker() {
-  document.title = "BINGO MART";
+  document.title = "BINGO VI";
   app.innerHTML = `
     <section class="picker">
-      <h2 class="sign">WHO'S SHOPPING?</h2>
+      <h2 class="sign">SELECT YOUR CHARACTER</h2>
       <div class="aisles">
         ${PLAYERS.map((p) => `
           <a class="aisle-card" href="#${p.id}" style="--c:${p.color}">
-            <span class="aisle-num">AISLE ${p.aisle}</span>
-            <span class="aisle-name">${p.name}</span>
-            <span class="aisle-go">SHOP NOW →</span>
+            <span class="aisle-num">PLAYER ${p.aisle}</span>
+            <span class="aisle-name${p.name.length > 8 ? " long" : ""}">${p.name}</span>
+            <span class="aisle-go">START MISSION ▸</span>
           </a>`).join("")}
       </div>
     </section>`;
 }
 
 function renderBoard(player) {
-  document.title = `${player.name} · BINGO MART`;
+  document.title = `${player.name} · BINGO VI`;
   const { cells, poolSize } = boardFor(player);
   const marks = loadMarks(player);
   const short = poolSize < SIZE * SIZE - 1;
@@ -101,22 +101,22 @@ function renderBoard(player) {
   app.innerHTML = `
     <section class="board-wrap" style="--c:${player.color}">
       <div class="board-head">
-        <a class="back" href="#">← ALL AISLES</a>
-        <h2 class="sign">AISLE ${player.aisle}: ${player.name.toUpperCase()}</h2>
-        <button class="clear" type="button">CLEAR CART</button>
+        <a class="back" href="#">◂ SWITCH CHARACTER</a>
+        <div class="who"><h2 class="sign">${player.name.toUpperCase()}</h2><div class="wanted" aria-label="Bingos">${"★".repeat(5).split("").map(() => "<span>★</span>").join("")}</div></div>
+        <button class="clear" type="button">RESTART MISSION</button>
       </div>
-      ${short ? `<p class="warn">Restock needed: only ${poolSize} squares can go on ${player.name}'s board, 24 are needed. Add more to items.js.</p>` : ""}
+      ${short ? `<p class="warn">Not enough squares: only ${poolSize} squares can go on ${player.name}'s board, 24 are needed. Add more to items.js.</p>` : ""}
       <div class="letters">${"BINGO".split("").map((l) => `<span>${l}</span>`).join("")}</div>
       <div class="board">
         ${cells.map((text, i) => {
           if (i === FREE) {
             return `<div class="cell free"><span class="starburst">FREE!</span></div>`;
           }
-          if (text == null) return `<div class="cell empty">SOLD OUT</div>`;
+          if (text == null) return `<div class="cell empty">—</div>`;
           const tag = TAG_COLORS[i % TAG_COLORS.length];
           return `<button class="cell tag-${tag}${text.length > 60 ? " long" : ""}" data-i="${i}" type="button" aria-pressed="false">
                     <span class="txt"></span>
-                    <span class="stamp">SOLD</span>
+                    <span class="stamp">DONE</span>
                   </button>`;
         }).join("")}
       </div>
@@ -139,6 +139,7 @@ function renderBoard(player) {
       el.classList.toggle("win", winCells.has(i));
     });
     app.querySelector(".free").classList.toggle("win", winCells.has(FREE));
+    app.querySelectorAll(".wanted span").forEach((s, k) => s.classList.toggle("on", k < wins.length));
     if (wins.length > prevWins) celebrate();
     prevWins = wins.length;
   };
@@ -152,7 +153,7 @@ function renderBoard(player) {
     paint();
   });
   app.querySelector(".clear").addEventListener("click", () => {
-    if (!confirm("Empty your cart? This unmarks every square.")) return;
+    if (!confirm("Restart the mission? This unmarks every square.")) return;
     marks.clear();
     saveMarks(player, marks);
     paint();

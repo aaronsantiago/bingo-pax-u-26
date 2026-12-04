@@ -3,25 +3,40 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>BINGO MART</title>
+  <title>BINGO VI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Archivo+Black&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Yellowtail&family=Inter:wght@700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="storefront">
-    <div class="awning"></div>
-    <h1 class="logo"><span>BINGO</span><span>MART</span></h1>
-    <p class="tagline">Fresh boards daily · No refunds</p>
+  <header class="hero">
+    <div class="sun"></div>
+    <svg class="palms" viewBox="0 0 1200 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#14061f">
+        <path d="M120 220 C125 150 130 110 150 60 L156 62 C138 112 134 152 132 220Z"/>
+        <path d="M153 60 C120 40 80 45 45 70 C85 55 120 55 150 66Z M153 60 C180 30 220 25 255 40 C215 38 185 48 158 66Z M153 60 C140 30 115 15 85 15 C120 25 138 40 150 64Z M153 60 C190 55 225 75 240 105 C210 80 185 70 156 66Z M153 60 C125 70 100 95 95 125 C110 95 130 80 152 66Z"/>
+        <path d="M1050 220 C1046 160 1040 120 1015 75 L1009 78 C1032 122 1036 162 1038 220Z"/>
+        <path d="M1012 76 C1045 52 1090 55 1125 80 C1085 66 1050 66 1015 82Z M1012 76 C990 45 950 38 912 52 C952 50 985 60 1008 82Z M1012 76 C1025 45 1050 30 1082 30 C1048 40 1028 56 1014 80Z M1012 76 C975 72 940 92 925 120 C955 96 980 86 1010 82Z M1012 76 C1040 88 1062 112 1066 140 C1050 112 1032 98 1012 82Z"/>
+        <path d="M940 220 C942 185 945 165 958 140 L962 142 C951 167 948 187 948 220Z"/>
+        <path d="M960 141 C940 126 915 128 895 142 C918 134 940 136 958 146Z M960 141 C980 124 1005 122 1025 132 C1002 130 982 136 962 146Z M960 141 C955 122 940 112 922 112 C942 120 952 130 958 145Z"/>
+        <rect x="0" y="205" width="1200" height="15"/>
+      </g>
+    </svg>
+    <h1 class="logo"><span class="logo-main">BINGO</span><span class="logo-vi">VI</span></h1>
+    <p class="tagline">Welcome to the con · Five in a row</p>
   </header>
 
   <main id="app"></main>
 
-  <footer class="receipt-foot">*** THANK YOU FOR SHOPPING ***</footer>
+  <footer class="foot">Five players · One con · No respawns</footer>
 
   <div id="bingo-burst" class="burst-overlay" hidden>
-    <div class="burst"><span>BINGO!</span></div>
+    <div class="burst">
+      <span class="burst-big">BINGO</span>
+      <span class="burst-sub">MISSION PASSED!</span>
+      <span class="burst-respect">RESPECT +</span>
+    </div>
   </div>
 
   <script src="items.js"></script>
