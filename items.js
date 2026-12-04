@@ -24,7 +24,7 @@ const SHUFFLE_SEED = "pax-u-26-v3";
 const ITEMS = [
   "Furry (head & paws)",
   "Visible 6 pack",
-  "Square BG backpack",
+  "Group board game backpack",
   "5 of the exact same cosplay",
   "Live-streaming",
   "New BG videogame adaptation",
