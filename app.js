@@ -1,7 +1,7 @@
 const PLAYERS = [
   { id: "spencer",   name: "Spencer",   aisle: 1, color: "var(--pink)" },
   { id: "aaron",     name: "Aaron",     aisle: 2, color: "var(--cyan)" },
-  { id: "wilhemine", name: "Wilhemine", aisle: 3, color: "var(--yellow)" },
+  { id: "wilhelmine", name: "Wilhelmine", aliases: ["wilhemine"], aisle: 3, color: "var(--yellow)" },
   { id: "solomon",   name: "Solomon",   aisle: 4, color: "var(--lime)" },
   { id: "jody",      name: "Jody",      aisle: 5, color: "var(--orange)" },
 ];
@@ -43,7 +43,7 @@ function normalize(item) {
 }
 function isAbout(item, player) {
   if (item.about.some((p) => p.toLowerCase() === player.id)) return true;
-  return new RegExp(`\\b${player.name}\\b`, "i").test(item.text);
+  return [player.name, ...(player.aliases || [])].some((n) => new RegExp(`\\b${n}\\b`, "i").test(item.text));
 }
 function boardFor(player) {
   const pool = ITEMS.map(normalize).filter((it) => !isAbout(it, player));
@@ -114,7 +114,7 @@ function renderBoard(player) {
           }
           if (text == null) return `<div class="cell empty">SOLD OUT</div>`;
           const tag = TAG_COLORS[i % TAG_COLORS.length];
-          return `<button class="cell tag-${tag}" data-i="${i}" type="button" aria-pressed="false">
+          return `<button class="cell tag-${tag}${text.length > 60 ? " long" : ""}" data-i="${i}" type="button" aria-pressed="false">
                     <span class="txt"></span>
                     <span class="stamp">SOLD</span>
                   </button>`;
@@ -173,7 +173,7 @@ document.getElementById("bingo-burst").addEventListener("click", (e) => (e.curre
 
 function route() {
   const id = location.hash.slice(1).toLowerCase();
-  const player = PLAYERS.find((p) => p.id === id);
+  const player = PLAYERS.find((p) => p.id === id || (p.aliases || []).includes(id));
   player ? renderBoard(player) : renderPicker();
   window.scrollTo(0, 0);
 }
