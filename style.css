@@ -253,7 +253,9 @@ main { flex: 1; width: 100%; max-width: 860px; margin: 0 auto; padding: 1.8rem 1
   line-height: 1.15;
   color: var(--cream);
   cursor: pointer;
-  overflow-wrap: anywhere;
+  overflow-wrap: break-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
   transition: transform .1s, box-shadow .15s;
   -webkit-tap-highlight-color: transparent;
 }
